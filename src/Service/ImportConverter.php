@@ -328,7 +328,7 @@ final class ImportConverter
                 if ('enrich' === $stage) {
                     $row = $this->mergeClaims($row, $claimRows);
                 } elseif (!($duckOutput && 'raw' === $stage)) {
-                    $row = $this->rowNormalizer->normalizeRow($row);
+                    $row = $this->rowNormalizer->normalizeRow($row, $dataset, $this->currentStage);
                 }
 
                 $row = $this->applyRowCallbacks(
@@ -806,7 +806,7 @@ final class ImportConverter
         $index = 0;
         foreach ($this->rowProviders->iterate($sourceInput, $sourceExt, $ctx) as $row) {
             ++$attempted;
-            $rawRow = $this->rowNormalizer->normalizeRow($row);
+            $rawRow = $this->rowNormalizer->normalizeRow($row, $dataset, $this->currentStage);
             $normalizedRow = $this->applyRowCallbacks(
                 $rawRow,
                 $input,

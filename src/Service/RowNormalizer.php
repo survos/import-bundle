@@ -16,13 +16,22 @@ namespace Survos\ImportBundle\Service;
  */
 final class RowNormalizer
 {
+    /** @param list<string> $rawDatasets Datasets whose normalize listeners consume source DTOs. */
+    public function __construct(private readonly array $rawDatasets = [])
+    {
+    }
+
     /**
      * @param array<string,mixed> $row
      *
      * @return array<string,mixed>
      */
-    public function normalizeRow(array $row): array
+    public function normalizeRow(array $row, ?string $dataset = null, string $stage = 'normalize'): array
     {
+        if ('normalize' === $stage && in_array($dataset, $this->rawDatasets, true)) {
+            return $row;
+        }
+
         $normalized = [];
 
         foreach ($row as $key => $value) {
